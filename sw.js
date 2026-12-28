@@ -1,5 +1,5 @@
-const CACHE='yilan-oyunu-v3';
-const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','lib/three.module.min.js','js/gorsel.js?v=3','js/oyun.js?v=3','js/sahne.js?v=3','js/dunya.js?v=3','js/ses.js?v=3'];
+const CACHE='yilan-oyunu-v4';
+const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','js/ek.js?v=4','js/ilerleme.js?v=4','lib/three.module.min.js','js/gorsel.js?v=4','js/oyun.js?v=4','js/sahne.js?v=4','js/dunya.js?v=4','js/ses.js?v=4'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('yilan-oyunu-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const koy=(q,r)=>{if(r.ok||r.type==='opaque'){const c=r.clone();caches.open(CACHE).then(x=>x.put(q,c))}return r};
