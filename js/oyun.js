@@ -1,4 +1,4 @@
-import { kur, adim, fiyat, basN } from './dunya.js?v=1'; import * as G from './sahne.js?v=1'; import { ses, uyan, sus, cal, vurus } from './ses.js?v=1';
+import { kur, adim, fiyat, basN } from './dunya.js?v=2'; import * as G from './sahne.js?v=2'; import { ses, uyan, sus, cal, vurus } from './ses.js?v=2';
 const el = i => document.getElementById(i), KEY = 'yilan-oyunu:v1', SON = 12, ek = n => Math.round(n).toLocaleString('tr-TR');
 const UPS = [['boy', 'Boy', 'daha uzun başla'], ['hiz', 'Hız', 'biraz daha çevik ol'], ['istah', 'İştah', 'meyveler daha çok uzatır']];
 const bos = () => ({ no: 1, y: 0, up: { boy: 0, hiz: 0, istah: 0 }, ds: 0, en: 0, ses: 1, muz: 1, los: 0 }); let S; try { S = { ...bos(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; S.up = { ...bos().up, ...S.up }; } catch { S = bos(); }
