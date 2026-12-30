@@ -1,16 +1,16 @@
 // Sakin Yılan: görevler, yetenekler, modlar, albüm. Süre ve acele yok: modlar yalnız boyu sayar.
 const bo = v => v + ' boy', boy = W => Math.round(W.me.n);
 const MOD = [
-  { id: 'minik', ad: 'Minik Yılan', ne: 'Herkesten küçük başlarsın.', no: 4, up: { boy: -1, hiz: 3, istah: 3 }, es: [300, 450, 650], y: bo, son: boy },
-  { id: 'solen', ad: 'Meyve Şöleni', ne: 'Her meyve çok uzatır.', no: 6, up: { boy: 2, hiz: 3, istah: 14 }, es: [550, 850, 1200], y: bo, son: boy },
-  { id: 'dev', ad: 'Koca Bahçe', ne: 'Rakipler çok uzun, bahçe geniş.', no: 15, up: { boy: 10, hiz: 5, istah: 6 }, es: [1200, 1800, 2500], y: bo, son: boy },
-  { id: 'ruzgar', ad: 'Hafif Rüzgâr', ne: 'Yılanın çok daha çevik.', no: 8, up: { boy: 3, hiz: 12, istah: 3 }, es: [550, 850, 1200], y: bo, son: boy },
-  { id: 'agir', ad: 'Ağır Adım', ne: 'Yavaşsın ama uzun başlarsın.', no: 10, up: { boy: 12, hiz: -3, istah: 4 }, es: [1000, 1600, 2200], y: bo, son: boy }];
+  { id: 'minik', ad: 'Minik Yılan', ne: 'Herkesten küçük başlarsın.', no: 4, up: { boy: -1, hiz: 3, istah: 3 }, es: [150, 250, 350], y: bo, son: boy },
+  { id: 'solen', ad: 'Meyve Şöleni', ne: 'Her meyve çok uzatır.', no: 6, up: { boy: 2, hiz: 3, istah: 14 }, es: [350, 600, 900], y: bo, son: boy },
+  { id: 'dev', ad: 'Koca Bahçe', ne: 'Rakipler çok uzun, bahçe geniş.', no: 15, up: { boy: 10, hiz: 5, istah: 6 }, es: [1100, 1500, 1900], y: bo, son: boy },
+  { id: 'ruzgar', ad: 'Hafif Rüzgâr', ne: 'Yılanın çok daha çevik.', no: 8, up: { boy: 3, hiz: 12, istah: 3 }, es: [350, 600, 850], y: bo, son: boy },
+  { id: 'agir', ad: 'Ağır Adım', ne: 'Yavaşsın ama uzun başlarsın.', no: 10, up: { boy: 12, hiz: -3, istah: 4 }, es: [500, 800, 1100], y: bo, son: boy }];
 export const modKur = (m, kur) => kur(m.no, m.up);
 export function tanit(I, c) { I.kur({ ad: 'yilan-oyunu', kayit: ['yilan-oyunu:v1'], font: '"Baloo 2",system-ui,sans-serif', menu: '#pen', renk: { z: '#f2ead8', k: '#e4dac4', dk: '#cfc3a8', y: '#26302a', s: '#535a50', v: '#4a6636', yr: '#8a5a12' }, eski: () => c.S.no > 1, dur: c.dur, ses: () => c.cal.al(), yenile: c.evCiz, eve: () => { },
   para: { ad: 'yaprak', ver: n => { c.S.y += n; c.kaydet(); }, dk: () => 12 + Math.min(40, c.S.no) * 4 },
-  sayac: { meyve: '{n} meyve ye', yilan: '{n} yılan yut', bahce: '{n} bahçe bitir', boy: '{n} boya ulaş', oyun: '{n} bahçe gez', gun: '{n} ayrı gün gel', mod: '{n} mod bitir', mod3: '{n} kez üç yıldız al' }, ist: { meyve: 'Yenen meyve', yilan: 'Yutulan yılan', bahce: 'Biten bahçe', boy: 'En uzun boy', mod: 'Bitirilen mod' },
-  gunluk: [['meyve', 60], ['meyve', 120], ['yilan', 6], ['bahce', 1], ['oyun', 2]], haftalik: [['meyve', 600], ['yilan', 45], ['bahce', 7], ['mod', 4], ['gun', 4]],
-  basarim: [['meyve', [100, 1500, 8000], 'Tatlı Diş'], ['yilan', [10, 150, 800], 'Bahçenin Uzunu'], ['bahce', [1, 15, 60], 'Bahçıvan'], ['boy', [60, 200, 500], 'Upuzun'], ['mod', [2, 12, 40], 'Meraklı'], ['mod3', [1, 5, 12], 'Usta'], ['gun', [3, 14, 40], 'Sakin Günler']],
+  sayac: { halka: '{n} halka kapat', meyve: '{n} meyve ye', yilan: '{n} yılan sar', bahce: '{n} bahçe bitir', boy: '{n} boya ulaş', oyun: '{n} bahçe gez', gun: '{n} ayrı gün gel', mod: '{n} mod bitir', mod3: '{n} kez üç yıldız al' }, ist: { meyve: 'Yenen meyve', yilan: 'Sarılan yılan', halka: 'Kapanan halka', bahce: 'Biten bahçe', boy: 'En uzun boy', mod: 'Bitirilen mod' },
+  gunluk: [['meyve', 60], ['halka', 25], ['yilan', 6], ['bahce', 1], ['oyun', 2]], haftalik: [['meyve', 600], ['yilan', 45], ['bahce', 7], ['mod', 4], ['gun', 4]],
+  basarim: [['meyve', [100, 1500, 8000], 'Tatlı Diş'], ['yilan', [10, 150, 800], 'Bahçenin Uzunu'], ['halka', [20, 300, 2000], 'Düğüm Ustası'], ['bahce', [1, 15, 60], 'Bahçıvan'], ['boy', [60, 200, 500], 'Upuzun'], ['mod', [2, 12, 40], 'Meraklı'], ['mod3', [1, 5, 12], 'Usta'], ['gun', [3, 14, 40], 'Sakin Günler']],
   yetenek: [['boy', 'Uzun Başlangıç', 'Her basamak seni daha uzun başlatır.', 4], ['hiz', 'Kaygan Pul', 'Her basamakta biraz daha çevik olursun.', 3], ['istah', 'Tatlı Bahar', 'Meyveler daha çok uzatır.', 4], ['kaz', 'Yaprak Yağmuru', 'Her basamak kazancını %6 artırır.', 5]],
   mod: MOD.map(m => ({ ...m, ac: c.gir })), album: { ad: 'Bahçe Defteri', ton: 95, sayfa: [['Meyveler', [['Çilek', 'Çekirdek sandığın taneler aslında minik meyvelerdir.'], ['Nar', 'İçinde yüzlerce tane bulunur.'], ['Muz', 'Muz bitkisi ağaç değil, dev bir ottur.']]], ['Misafirler', [['Bal arısı', 'Çiçeğin yerini öbür arılara dans ederek anlatır.'], ['Uğur böceği', 'Yaprak bitlerini yer, bahçeye iyi gelir.'], ['Solucan', 'Toprağı delip havalandırır.']]], ['Yılanlar', [['Göz', 'Yılanın göz kapağı yoktur, gözünü saydam bir pul örter.'], ['Dil', 'Diliyle havadaki kokuyu toplar.'], ['Gömlek', 'Büyüdükçe dış derisini bırakır.']]], ['Çiçekler', [['Ayçiçeği', 'Gençken gün boyu güneşe doğru döner.'], ['Lale', "Avrupa'ya 16. yüzyılda Osmanlı topraklarından gitti."], ['Lavanta', 'Kokusu kuruyunca da uzun süre kalır.']]]] } }); }

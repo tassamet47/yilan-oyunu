@@ -9,6 +9,8 @@ const ok = () => c && a && c.state === 'running';
 const AK = [[41, 48, 52, 57, 60], [38, 45, 53, 57, 60], [45, 52, 55, 60, 64], [43, 50, 55, 59, 62]]; let sira = 0, ad = 0, y = 0; const akor = () => AK[sira % 4];
 export const cal = {
   meyve() { if (!ok() || c.currentTime - son < .16) return; son = c.currentTime; const A = akor(); tus(A[2 + (y = (y + 1) % 3)], son, .1, .16); },
+  lokma(i) { if (!ok()) return; const t = c.currentTime; if (t - son < .05) return; son = t; const A = akor(); tus(A[2 + i % 3] + (i / 3 | 0) % 3 * 12, t, .09, .22); },
+  halka(n) { if (!ok()) return; const A = akor(), t = c.currentTime; tus(A[0] + 12, t, .22, .7); tus(A[2], t + .07, .14, .6); if (n > 5) tus(A[4], t + .14, .12, .7); },
   yilan() { if (ok()) { const A = akor(), t = c.currentTime; son = t + .2; tus(A[1], t, .2, .5); tus(A[3], t + .1, .15, .7); } },
   isir() { if (ok()) tus(33, c.currentTime, .3, .3); }, dugme() { if (ok()) tus(akor()[2], c.currentTime, .1, .2); }, al() { if (ok()) { const A = akor(), t = c.currentTime; tus(A[2], t, .12, .4); tus(A[4], t + .08, .1, .5); } },
   bitti() { if (ok()) [48, 55, 60, 64].forEach((n, i) => tus(n, c.currentTime + .2 + i * .2, .15, 2.2)); } };

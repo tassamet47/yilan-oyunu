@@ -1,5 +1,5 @@
 // Görüntü: mat, soluk renkler; parlama, sarsıntı, yanıp sönme yok.
-import * as T from 'three'; import { Hat, PBR, mat as genis, dizinle } from './gorsel.js?v=6'; import { rng } from './dunya.js?v=6';
+import * as T from 'three'; import { Hat, PBR, mat as genis, dizinle } from './gorsel.js?v=7'; import { rng, sarilir } from './dunya.js?v=7';
 export const TEMA = [
   { ad: 'Arka Bahçe', ic: '#a9c08c', lk: '#9fb782', dis: '#8ba774', ca: '#6f9163', ag: 'yuvarlak', cc: '#efe3cf', m: [0, 1, 2] },
   { ad: 'Kumsal', ic: '#cfc2a4', lk: '#c4b695', dis: '#c4b088', ca: '#8fa678', ag: 'palmiye', cc: '#e9d3c4', m: [3, 0, 2] },
@@ -7,7 +7,7 @@ export const TEMA = [
   { ad: 'Lavanta Tarlası', ic: '#b9b3c9', lk: '#ada6c0', dis: '#9b94b0', ca: '#80779d', ag: 'yuvarlak', cc: '#8b7fb0', m: [3, 1, 4] },
   { ad: 'İlk Kar', ic: '#c6d1d3', lk: '#bac7ca', dis: '#a5b5ba', ca: '#7f9a96', ag: 'cam', cc: '#dfe6e6', m: [1, 2, 3] },
   { ad: 'Akşamüstü', ic: '#6f7a86', lk: '#66717e', dis: '#56616f', ca: '#4a5a5e', ag: 'yuvarlak', cc: '#a89a8c', m: [3, 0, 1] }];
-export const tema = no => TEMA[(no - 1) % TEMA.length];
+let on, hlk = [], isr, izM, iz; export const tema = no => TEMA[(no - 1) % TEMA.length];
 // yılan desenleri: her biten bahçe bir tane açar
 export const DESEN = [['Zeytin', '#7d9b4e', '#a9bd6e', 2], ['Toprak', '#b5764f', '#d3a077', 3], ['Deniz', '#4f8a96', '#83b3b6', 2], ['Hardal', '#c79a3b', '#7a6440', 1], ['Mürdüm', '#7d5f8c', '#a98bb0', 4], ['Kiremit', '#b4574a', '#e6c9a8', 2], ['Çay', '#3f7a5f', '#d9cfae', 3], ['Kömür', '#4b4f58', '#c9a24e', 1], ['Gül', '#bd7382', '#e3b9b6', 4], ['Buğday', '#d1b26e', '#a5793f', 2], ['Gece', '#3e5078', '#8fa3c4', 3], ['Nar', '#93394a', '#d98e6f', 1], ['Süt', '#d9cdb8', '#9c8568', 4]];
 const RAKIP = [['#a98f6a', '#c2ab88'], ['#8a9a9e', '#a8b5b6'], ['#b08377', '#c9a298'], ['#8d86a5', '#aaa3bd'], ['#a39a5c', '#beb57d'], ['#6f949a', '#8fb0b3']];
@@ -31,7 +31,10 @@ export function baslat(cv) {
   seg = im(top, 1500, new PBR({ roughness: .36 })); seg.setColorAt(0, C); seg.instanceColor.setUsage(T.DynamicDrawUsage); goz = im(az, 40, new PBR({ color: '#f3ecdc', roughness: .12 }), false); bebek = im(az, 40, new PBR({ color: '#2f3230', roughness: .08 }), false);
   const vk = new PBR({ vertexColors: true, roughness: .3 }); my = MEY.map(f => { const k = new K(); f(k); return im(k.geo(), 200, vk); });
   const t = new K(); t.ek(sil, '#cda64c', 0, .12, 0, .42, .22, .42); for (let i = 0; i < 5; i++) t.ek(koni, '#cda64c', Math.sin(i * 1.257) * .34, .34, Math.cos(i * 1.257) * .34, .12, .3, .12); tac = new T.Mesh(t.geo(), vk); tac.castShadow = true; sc.add(tac);
-  dil = new T.Mesh(new T.BoxGeometry(.07, .03, .5).translate(0, 0, .25), new PBR({ color: '#b8606a' })); sc.add(dil); boyut(); addEventListener('resize', boyut);
+  dil = new T.Mesh(new T.BoxGeometry(.07, .03, .5).translate(0, 0, .25), new PBR({ color: '#b8606a' })); sc.add(dil);
+  // kapanmak üzere olan halkanın içi yumuşakça aydınlanır; kapanınca aynı biçim genişleyip söner
+  const dolgu = () => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(260 * 3), 3)); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: '#fff3c4', transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide, fog: false })); m.frustumCulled = false; m.renderOrder = 2; m.visible = false; sc.add(m); return m; }; on = dolgu(); hlk = [dolgu(), dolgu(), dolgu()];
+  isr = new T.Mesh(new T.RingGeometry(.72, 1, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#fff8e2', transparent: true, opacity: 0, depthWrite: false, depthTest: false, fog: false })); isr.renderOrder = 4; sc.add(isr); iz = im(new T.CircleGeometry(1, 12).rotateX(-Math.PI / 2), 160, new T.MeshBasicMaterial({ color: '#fff8e2', transparent: true, opacity: .75 }), false); izM = im(new T.TorusGeometry(1, .13, 6, 28).rotateX(Math.PI / 2), 14, new T.MeshBasicMaterial({ color: '#fff3c4', transparent: true, opacity: .9 }), false); boyut(); addEventListener('resize', boyut);
 }
 export function boyut() { asp = innerWidth / innerHeight; hat.boyut(); cam.aspect = asp; cam.updateProjectionMatrix(); }
 export function isik(l) { los = l; hemi.intensity = l ? .62 : 2; sun.intensity = l ? .5 : 1.5; if (W) zemin(); }
@@ -48,15 +51,21 @@ export function yukle(w) {
   for (let i = 0; i < 90; i++) { const a = i * 2.4 + r(), d = R + 4 + Math.sqrt(i / 90) * 26; AGAC[t.ag](k, Math.sin(a) * d, Math.cos(a) * d, 1.3 + r() * 1.1, t.ca); }
   zem = new T.Mesh(k.geo(), genis({ vertexColors: true, roughness: .92 })); cimen(t, r, R); zem.receiveShadow = zem.castShadow = true; zem.frustumCulled = false; sc.add(zem); zemin();
 }
+function bicim(m, P, n) { const q = [], a = Math.max(2, Math.ceil(n / 2 / 84) * 2); for (let i = 0; i < n; i += a) q.push(new T.Vector2(P[i], P[i + 1])); let U; try { U = T.ShapeUtils.triangulateShape(q, []); } catch { return false; } const A = m.geometry.attributes.position, b = A.array; let k = 0, cx = 0, cz = 0; for (const o of q) { cx += o.x / q.length; cz += o.y / q.length; } for (const u of U) for (const i of u) if (k < 777) { b[k++] = q[i].x - cx; b[k++] = 0; b[k++] = q[i].y - cz; } m.geometry.setDrawRange(0, k / 3); A.needsUpdate = true; m.position.set(cx, .07, cz); return true; }
+export function halkaKapat(P, n) { const m = hlk.find(h => !h.visible) || hlk[0]; if (bicim(m, P, n)) { m.t = 0; m.visible = true; } }
+export function hedefCiz(h, dt, me) { let k = 0; if (h) for (let i = h.y.length - 1; i >= 0 && k < 160; i -= 2) koy(iz, k++, h.y[i][0], .1, h.y[i][1], 0, .11, 1, .11); iz.count = k; iz.instanceMatrix.needsUpdate = true; const o = isr.material; if (!h) { o.opacity *= Math.exp(-dt * 12); isr.visible = o.opacity > .02; return; } isr.visible = true; isr.position.set(h.x, .12, h.z); isr.scale.setScalar(.5 * (1 + .6 * Math.exp(-h.t * 14))); o.opacity = Math.min(.85, o.opacity + dt * 9); }
+export const yere = (x, y) => { v.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2, .5).unproject(cam).sub(cam.position); const k = -cam.position.y / v.y; return [cam.position.x + v.x * k, cam.position.z + v.z * k]; };
+function halkaCiz(dt) { const me = W.me, a = on.material; if (W.on && !W.ev && bicim(on, me.p, W.on)) { on.visible = true; a.opacity += (.3 - a.opacity) * Math.min(1, dt * 7); } else { a.opacity *= Math.exp(-dt * 10); on.visible = a.opacity > .01; } for (const h of hlk) if (h.visible) { h.t += dt; const u = Math.min(1, h.t / .7); h.material.opacity = .62 * (1 - u) ** 1.5; h.scale.setScalar(1 + u * .12); h.visible = u < 1; } }
 export const ekrana = (x, y, z) => { v.set(x, y, z).project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; };
+let ciziyor = 0; export const cizim = x => ciziyor = x;
 export function kamera(mod, dt) { // mod: ev | oyun | son
-  const me = W.me; let w = 16.5 * (me.r / .36) ** .75, x = me.x, z = me.z, pay = gen * .06; if (mod === 'ev') { w = 14; pay = 7; z += asp < 1 ? 2.6 : 1.4; } if (mod === 'son') { w *= 1.35; z += asp < 1 ? 5 : 2; } if (dt === 0) { gen = w; Object.assign(KM, { x, z, hx: x, hz: z, vx: 0, vz: 0 }); } gen += (w - gen) * (1 - Math.exp(-dt * .8)); const yw = mod === 'oyun' ? 5.5 : 2; yay(KM, 'x', x, pay, yw, dt); yay(KM, 'z', z, pay, yw, dt); kx = KM.x; kz = KM.z;
+  const me = W.me; let w = 11 + me.L * .48, x = me.x, z = me.z, pay = gen * (ciziyor ? .3 : .15); if (mod === 'ev') { w = 17; pay = 7; z += asp < 1 ? 2.6 : 1.4; } if (mod === 'son') { w *= 1.35; z += asp < 1 ? 5 : 2; } if (dt === 0) { gen = w; Object.assign(KM, { x, z, hx: x, hz: z, vx: 0, vz: 0 }); } gen += (w - gen) * (1 - Math.exp(-dt * .8)); const yw = mod === 'oyun' ? 5.5 : 2; yay(KM, 'x', x, pay, yw, dt); yay(KM, 'z', z, pay, yw, dt); kx = KM.x; kz = KM.z;
   const d = Math.max(gen / (2 * TA * asp), gen * 1.12 / (2 * TA)); cam.position.set(kx, Math.sin(EG) * d, kz + Math.cos(EG) * d); cam.lookAt(kx, 0, kz); cam.updateMatrixWorld(); if (sc.fog) { sc.fog.near = d + 18; sc.fog.far = d + 90; }
   const g = 1.3 ** Math.ceil(Math.log(Math.max(gen, gen * asp) * 1.05 + 3) / Math.log(1.3)), L = sun.shadow.camera, q = g * .12, sx = Math.round(kx / q) * q, sz = Math.round(kz / q) * q; L.left = -g; L.right = g; L.top = g * 1.3; L.bottom = -g * 1.3; L.near = 1; L.far = 120; L.updateProjectionMatrix(); sun.target.position.set(sx, 0, sz); sun.position.set(sx - 18, 40, sz + 10);
 }
 const koy = (m, i, x, y, z, a, sx, sy = sx, sz = sx) => { O.position.set(x, y, z); O.rotation.set(0, a, 0); O.scale.set(sx, sy, sz); O.updateMatrix(); m.setMatrixAt(i, O.matrix); };
 const A1 = new T.Color(), A2 = new T.Color();
-export function ciz(ds, z) { // ds: oyuncunun deseni
+export function ciz(ds, z, dt = 0) { halkaCiz(dt); let ih = 0; // ds: oyuncunun deseni
   RZ.value = z; const me = W.me, d = gen * Math.max(1, asp) * .9 + 5; let n = 0, g = 0; tac.visible = false;
   const gir = Math.min(1, W.t * 1.4); for (const s of W.ev ? [me] : [me, ...W.yl]) {
     const u = s.st ? Math.min(1, s.t / .9) : 0; if (u >= 1) continue; if (Math.hypot(s.x - kx, s.z - kz) > d + s.L) continue; const D = s.ben ? DESEN[ds] : null, [c1, c2] = D ? [D[1], D[2]] : RAKIP[s.i % 6], per = D ? D[3] : 3; A1.set(c1); A2.set(c2); if (s.kor > 0) { const q = Math.min(1, s.kor) * .45; A1.lerp(C.set('#e9e2d2'), q); A2.lerp(C, q); }
@@ -67,11 +76,12 @@ export function ciz(ds, z) { // ds: oyuncunun deseni
       koy(seg, n, x, k * .82, zz, 0, k, k * .88, k); seg.setColorAt(n++, per === 1 ? (i % 8 < 2 ? A2 : A1) : per === 4 ? (i % 12 < 6 ? A2 : A1) : i % (per * 3) < per ? A2 : A1); }
     const e = 1 - u, r = s.r * 1.16 * e * (s.ben ? 1 : gir), sn = Math.sin(s.a), cs = Math.cos(s.a), hx = s.x + (mx - s.x) * u, hz = s.z + (mz - s.z) * u; koy(seg, n, hx, r * .86, hz, s.a, r, r * .86, r * 1.12); seg.setColorAt(n++, A1);
     for (const q of [-1, 1]) { const x = hx + cs * q * r * .52 + sn * r * .5, y = r * 1.32, zz = hz - sn * q * r * .52 + cs * r * .5; koy(goz, g, x, y, zz, s.a, r * .32); koy(bebek, g++, x + sn * r * .1, y + r * .13, zz + cs * r * .1, s.a, r * .21); }
+    if (!s.ben && !s.st && !W.ev && sarilir(s, me)) { const q = 1 + Math.sin(z * 2.2 + s.i) * .07; koy(izM, ih++, hx, .1, hz, 0, s.r * 2.1 * q, 1, s.r * 2.1 * q); }
     if (s.kral) { tac.visible = true; tac.position.set(hx - sn * r * .25, r * 1.55, hz - cs * r * .25); tac.scale.setScalar(r * 1.05); tac.rotation.y = s.a; }
     if (s.ben) { const q = Math.max(0, Math.sin(z * 1.3) * 3 - 2.1); dil.visible = q > 0; dil.position.set(hx + sn * r, r * .6, hz + cs * r); dil.rotation.y = s.a; dil.scale.set(r * 2, 1, q * r * 2); }
   }
-  seg.count = n; seg.instanceMatrix.needsUpdate = seg.instanceColor.needsUpdate = true; goz.count = bebek.count = g; goz.instanceMatrix.needsUpdate = bebek.instanceMatrix.needsUpdate = true;
-  const t = tema(W.no).m, sy = my.map(() => 0), bk = .85 + me.r * .5; for (const m of W.ev ? [] : W.my) { if (Math.abs(m.x - kx) > d || Math.abs(m.z - kz) > d) continue; const i = t[m.t]; koy(my[i], sy[i]++, m.x, 0, m.z, m.a, m.s * gir * bk * (m.b ? 1.7 : 1)); } my.forEach((q, i) => { q.count = sy[i]; q.instanceMatrix.needsUpdate = true; }); hat.ciz(sc, cam, sun);
+  izM.count = ih; izM.instanceMatrix.needsUpdate = true; seg.count = n; seg.instanceMatrix.needsUpdate = seg.instanceColor.needsUpdate = true; goz.count = bebek.count = g; goz.instanceMatrix.needsUpdate = bebek.instanceMatrix.needsUpdate = true;
+  const t = tema(W.no).m, sy = my.map(() => 0), bk = .85 + me.r * .5; for (const m of W.ev ? [] : W.my) { if (Math.abs(m.x - kx) > d || Math.abs(m.z - kz) > d) continue; const i = t[m.t]; koy(my[i], sy[i]++, m.x, m.y || 0, m.z, m.a + (m.uc || 0) * 6, m.s * gir * bk * (m.b ? 1.7 : 1)); } my.forEach((q, i) => { q.count = sy[i]; q.instanceMatrix.needsUpdate = true; }); hat.ciz(sc, cam, sun);
 }
 export const kis = () => { };
 export const tuval = () => rd.domElement;
