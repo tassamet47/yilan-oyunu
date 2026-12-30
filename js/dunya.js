@@ -3,6 +3,7 @@ export const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s 
 export const D = { hiz: 4.6, donus: 5.8, av: 7, lokma: .16, kayip: .12, meyve: 120, deg: .5, cik: 2.2, hizA: .03, istA: .1 };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), fark = (a, b) => { let d = (b - a) % 6.28318; if (d > Math.PI) d -= 6.28318; if (d < -Math.PI) d += 6.28318; return d; };
 export const taban = no => 5 + 2 * (no - 1), basN = boy => 5 + 2 * boy, fiyat = n => Math.round(20 * 1.28 ** n / 5) * 5;
+export const denk = (s, me) => s.n < me.n && s.n >= me.n * .75; // boyu sana yakın olanı yutmak %30 fazla uzatır
 const ORAN = [.55, .7, 1.4, 2, 2.9, 4.2, 5.8, 7.8, 10.5, 13.5, 17, 21];
 export const boyu = (W, s) => { const m = Math.max(2.5, s.g / W.S0 * 5); s.r = .36 * (m / 5) ** .2; s.L = 1.5 + 1.2 * m ** .56; };
 function yilan(W, n, x, z, a) { const s = { n, g: n, x, z, a, ta: a, v: 0, p: [], r: 0, L: 0, st: 0, t: 0, w: 0, kor: 0, sis: [] }; boyu(W, s); for (let d = 0; d < s.L + 1; d += .12) s.p.push(x - Math.sin(a) * d, z - Math.cos(a) * d); return s; }
@@ -26,7 +27,7 @@ export function adim(W, dt, yon) {
     if (kucuk && d < 4.5 && W.t > 5) { s.ta = Math.atan2(-dx, -dz) + Math.sin(W.t * 1.5 + s.i) * .6; h = hz * .62; s.w = .4; } else if (!kucuk && s.av && d < D.av && !me.kor) { s.ta = Math.atan2(dx, dz); h = hz * .66; s.w = .3; } else if (s.w < 0) { s.w = 1.5 + W.r() * 2.5; s.ta = s.a + (W.r() - .5) * 2; }
     if (Math.hypot(s.x, s.z) > W.R - 2.5 && Math.sin(s.ta) * s.x + Math.cos(s.ta) * s.z > 0) s.ta = Math.atan2(-s.x, -s.z) + (s.i % 2 ? .9 : -.9);
     yuru(W, s, h, dt); for (const m of W.my) if ((m.x - s.x) ** 2 + (m.z - s.z) ** 2 < (s.r + .3) ** 2) m.ye = 1; if (W.st !== 'oyna' || d > s.L + me.L + 2) continue; const k = (s.r + me.r) * .92;
-    if (kucuk) { if (deger(me.x, me.z, s, k + .1)) { s.st = 1; s.t = 0; me.n += Math.max(1, s.n * D.lokma); W.yenen++; const y = 3 + Math.round(ORAN[s.i] * .8); W.yaprak += y; me.sis.push({ d: 0, k: .55 }); W.olay.push(['yilan', s, y]); } }
+    if (kucuk) { if (deger(me.x, me.z, s, k + .1)) { const dk = denk(s, me) ? 1.3 : 1; s.st = 1; s.t = 0; me.n += Math.max(1, s.n * D.lokma) * dk; W.yenen++; const y = Math.round((3 + Math.round(ORAN[s.i] * .8)) * dk); W.yaprak += y; me.sis.push({ d: 0, k: .55 }); W.olay.push(['yilan', s, y, dk > 1]); } }
     else if (!me.kor && W.t > 2 && deger(s.x + Math.sin(s.a) * s.r * .5, s.z + Math.cos(s.a) * s.r * .5, me, k * .9)) { // ısırık: biraz kısalır, düşen parçaları geri toplayabilir
       const es = me.n; me.n = Math.max(W.S0 * .6, me.n * (1 - D.kayip)); me.kor = 3; me.a = me.ta = Math.atan2(dx, dz); me.v = hz; const by = (es - me.n) / (W.S0 / 5) * .6; for (let i = 0; i < Math.min(6, by); i++) { const j = Math.min(me.p.length - 2, (me.L / .12 * (.5 + i * .09) | 0) * 2); W.my.push({ x: me.p[j], z: me.p[j + 1], t: i % 3, b: 0, s: 0, a: i }); } W.olay.push(['isir', s]); }
     else { const i = deger(me.x, me.z, s, k); if (i > 4) { const ax = me.x - s.p[i - 1], az = me.z - s.p[i], u = Math.hypot(ax, az) || 1; me.x += ax / u * (k - u); me.z += az / u * (k - u); } } // büyüğün gövdesi ısırmaz, yalnız iter
