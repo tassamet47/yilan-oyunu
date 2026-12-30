@@ -9,7 +9,7 @@ const MOD = [
   { id: 'agir', ad: 'Ağır Adım', ne: 'Yavaşsın ama uzun başlarsın.', no: 10, up: { boy: 12, hiz: -3, istah: 4 }, es: [500, 800, 1100], y: bo, son: boy }];
 export const modKur = (m, kur) => kur(m.no, m.up);
 export function tanit(I, c) { I.kur({ ad: 'yilan-oyunu', kayit: ['yilan-oyunu:v1'], font: '"Baloo 2",system-ui,sans-serif', menu: '#pen', sessiz: 1, css: CSS, renk: { z: '#35492f', k: '#4d6841', dk: '#2b3b27', y: '#f2ead8', s: '#cfd8bd', v: '#ffd96a', vy: '#3b2a08', yr: '#ffe08a' }, eski: () => c.S.no > 1, dur: c.dur, ses: () => c.cal.al(), yenile: c.evCiz, eve: () => { },
-  para: { ad: 'yaprak', ver: n => { c.S.y += n; c.kaydet(); }, dk: () => 12 + Math.min(40, c.S.no) * 4 },
+  para: { ad: 'yaprak', var: () => c.S.y, ver: n => { c.S.y += n; c.kaydet(); }, dk: () => 12 + Math.min(40, c.S.no) * 4 },
   sayac: { halka: '{n} halka kapat', meyve: '{n} meyve ye', yilan: '{n} yılan sar', bahce: '{n} bahçe bitir', boy: '{n} boya ulaş', oyun: '{n} bahçe gez', gun: '{n} ayrı gün gel', mod: '{n} mod bitir', mod3: '{n} kez üç yıldız al' }, ist: { meyve: 'Yenen meyve', yilan: 'Sarılan yılan', halka: 'Kapanan halka', bahce: 'Biten bahçe', boy: 'En uzun boy', mod: 'Bitirilen mod' },
   gunluk: [['meyve', 60], ['halka', 25], ['yilan', 6], ['bahce', 1], ['oyun', 2]], haftalik: [['meyve', 600], ['yilan', 45], ['bahce', 7], ['mod', 4], ['gun', 4]],
   basarim: [['meyve', [100, 1500, 8000], 'Tatlı Diş'], ['yilan', [10, 150, 800], 'Bahçenin Uzunu'], ['halka', [20, 300, 2000], 'Düğüm Ustası'], ['bahce', [1, 15, 60], 'Bahçıvan'], ['boy', [60, 200, 500], 'Upuzun'], ['mod', [2, 12, 40], 'Meraklı'], ['mod3', [1, 5, 12], 'Usta'], ['gun', [3, 14, 40], 'Sakin Günler']],

@@ -1,5 +1,5 @@
-import { kur, adim, fiyat, sarilir, bot } from './dunya.js?v=8'; import * as G from './sahne.js?v=8'; import { ses, uyan, sus, cal, vurus } from './ses.js?v=8';
-import * as I from './ilerleme.js?v=8'; import { tanit, modKur } from './ek.js?v=8';
+import { kur, adim, fiyat, sarilir, bot } from './dunya.js?v=9'; import * as G from './sahne.js?v=9'; import { ses, uyan, sus, cal, vurus } from './ses.js?v=9';
+import * as I from './ilerleme.js?v=9'; import { tanit, modKur } from './ek.js?v=9';
 const el = i => document.getElementById(i), KEY = 'yilan-oyunu:v1', SON = 12, ek = n => Math.round(n).toLocaleString('tr-TR');
 const UPS = [['boy', 'Boy', 'Uzun başla'], ['hiz', 'Hız', 'Çevik ol'], ['istah', 'İştah', 'Çabuk uza']];
 const bos = () => ({ no: 1, y: 0, up: { boy: 0, hiz: 0, istah: 0 }, ds: 0, en: 0, ses: 1, muz: 1, los: 0 }); let S; try { S = { ...bos(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; S.up = { ...bos().up, ...S.up }; } catch { S = bos(); }

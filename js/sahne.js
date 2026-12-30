@@ -1,5 +1,5 @@
 // Görüntü: mat, soluk renkler; parlama, sarsıntı, yanıp sönme yok.
-import * as T from 'three'; import { Hat, PBR, mat as genis, dizinle } from './gorsel.js?v=8'; import { rng, sarilir } from './dunya.js?v=8';
+import * as T from 'three'; import { Hat, PBR, mat as genis, dizinle } from './gorsel.js?v=9'; import { rng, sarilir } from './dunya.js?v=9';
 export const TEMA = [
   { ad: 'Arka Bahçe', ic: '#a9c08c', lk: '#9fb782', dis: '#8ba774', ca: '#6f9163', ag: 'yuvarlak', cc: '#efe3cf', m: [0, 1, 2] },
   { ad: 'Kumsal', ic: '#cfc2a4', lk: '#c4b695', dis: '#c4b088', ca: '#8fa678', ag: 'palmiye', cc: '#e9d3c4', m: [3, 0, 2] },
