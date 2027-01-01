@@ -1,5 +1,5 @@
 // Görüntü: mat, soluk renkler; parlama, sarsıntı, yanıp sönme yok.
-import * as T from 'three'; import { Hat, PBR, mat as genis, dizinle } from './gorsel.js?v=9'; import { rng, sarilir } from './dunya.js?v=9';
+import * as T from 'three'; import { Hat, PBR, mat as genis, dizinle } from './gorsel.js?v=10'; import { rng, sarilir } from './dunya.js?v=10';
 export const TEMA = [
   { ad: 'Arka Bahçe', ic: '#a9c08c', lk: '#9fb782', dis: '#8ba774', ca: '#6f9163', ag: 'yuvarlak', cc: '#efe3cf', m: [0, 1, 2] },
   { ad: 'Kumsal', ic: '#cfc2a4', lk: '#c4b695', dis: '#c4b088', ca: '#8fa678', ag: 'palmiye', cc: '#e9d3c4', m: [3, 0, 2] },
@@ -67,18 +67,18 @@ const koy = (m, i, x, y, z, a, sx, sy = sx, sz = sx) => { O.position.set(x, y, z
 const A1 = new T.Color(), A2 = new T.Color();
 export function ciz(ds, z, dt = 0) { halkaCiz(dt); let ih = 0; // ds: oyuncunun deseni
   RZ.value = z; const me = W.me, d = gen * Math.max(1, asp) * .9 + 5; let n = 0, g = 0; tac.visible = false;
-  const gir = Math.min(1, W.t * 1.4); for (const s of W.ev ? [me] : [me, ...W.yl]) {
-    const u = s.st ? Math.min(1, s.t / .9) : 0; if (u >= 1) continue; if (Math.hypot(s.x - kx, s.z - kz) > d + s.L) continue; const D = s.ben ? DESEN[ds] : null, [c1, c2] = D ? [D[1], D[2]] : RAKIP[s.i % 6], per = D ? D[3] : 3; A1.set(c1); A2.set(c2); if (s.kor > 0) { const q = Math.min(1, s.kor) * .45; A1.lerp(C.set('#e9e2d2'), q); A2.lerp(C, q); }
-    const ar = s.r * .5, N = Math.max(4, Math.floor(s.L / ar)), mx = me.x + Math.sin(me.a) * me.r, mz = me.z + Math.cos(me.a) * me.r;
+  const gir = Math.min(1, W.t * 1.4); for (const s of W.ev ? [me] : [me, ...W.dos.filter(f => !f.yok), ...W.yl]) {
+    const u = s.st ? Math.min(1, s.t / .9) : 0; if (u >= 1) continue; if (Math.hypot(s.x - kx, s.z - kz) > d + s.L) continue; const D = s.ben ? DESEN[s === me ? ds : s.ds] : null, [c1, c2] = D ? [D[1], D[2]] : RAKIP[s.i % 6], per = D ? D[3] : 3; A1.set(c1); A2.set(c2); if (s.kor > 0) { const q = Math.min(1, s.kor) * .45; A1.lerp(C.set('#e9e2d2'), q); A2.lerp(C, q); }
+    const ar = s.r * .5, N = Math.max(4, Math.floor(s.L / ar)), ki = s.kim || me, mx = ki.x + Math.sin(ki.a) * ki.r, mz = ki.z + Math.cos(ki.a) * ki.r;
     for (let i = N; i >= 1 && n < 1499; i--) { const j = Math.min(s.p.length / 2 - 1, i * ar / .12), j0 = Math.floor(j) * 2, f = j % 1, j1 = Math.min(s.p.length - 2, j0 + 2); let x = s.p[j0] * (1 - f) + s.p[j1] * f, zz = s.p[j0 + 1] * (1 - f) + s.p[j1 + 1] * f, k = s.r * Math.min(1, .3 + (N - i) * ar / (s.r * 6)) * (s.ben ? 1 : gir); // kuyruk incelir
       if (s.ben) { for (const b of s.sis) { const q = (i * ar - b.d) / (s.r * 1.3); if (q * q < 6) k *= 1 + b.k * Math.exp(-q * q); } }
       if (u) { const q = Math.max(0, Math.min(1, u * 2 - (i / N))); const e = q * q * (3 - 2 * q); x += (mx - x) * e; zz += (mz - zz) * e; k *= 1 - e; if (k < s.r * .4) continue; }
       koy(seg, n, x, k * .82, zz, 0, k, k * .88, k); seg.setColorAt(n++, per === 1 ? (i % 8 < 2 ? A2 : A1) : per === 4 ? (i % 12 < 6 ? A2 : A1) : i % (per * 3) < per ? A2 : A1); }
     const e = 1 - u, r = s.r * 1.16 * e * (s.ben ? 1 : gir), sn = Math.sin(s.a), cs = Math.cos(s.a), hx = s.x + (mx - s.x) * u, hz = s.z + (mz - s.z) * u; koy(seg, n, hx, r * .86, hz, s.a, r, r * .86, r * 1.12); seg.setColorAt(n++, A1);
     for (const q of [-1, 1]) { const x = hx + cs * q * r * .52 + sn * r * .5, y = r * 1.32, zz = hz - sn * q * r * .52 + cs * r * .5; koy(goz, g, x, y, zz, s.a, r * .32); koy(bebek, g++, x + sn * r * .1, y + r * .13, zz + cs * r * .1, s.a, r * .21); }
-    if (!s.ben && !s.st && !W.ev && sarilir(s, me)) { const q = 1 + Math.sin(z * 2.2 + s.i) * .07; koy(izM, ih++, hx, .1, hz, 0, s.r * 2.1 * q, 1, s.r * 2.1 * q); }
+    if (s !== me && !(s.ben && s.kor > 0) && !s.st && !W.ev && sarilir(s, me)) { const q = 1 + Math.sin(z * 2.2 + s.i) * .07; koy(izM, ih++, hx, .1, hz, 0, s.r * 2.1 * q, 1, s.r * 2.1 * q); }
     if (s.kral) { tac.visible = true; tac.position.set(hx - sn * r * .25, r * 1.55, hz - cs * r * .25); tac.scale.setScalar(r * 1.05); tac.rotation.y = s.a; }
-    if (s.ben) { const q = Math.max(0, Math.sin(z * 1.3) * 3 - 2.1); dil.visible = q > 0; dil.position.set(hx + sn * r, r * .6, hz + cs * r); dil.rotation.y = s.a; dil.scale.set(r * 2, 1, q * r * 2); }
+    if (s === me) { const q = Math.max(0, Math.sin(z * 1.3) * 3 - 2.1); dil.visible = q > 0; dil.position.set(hx + sn * r, r * .6, hz + cs * r); dil.rotation.y = s.a; dil.scale.set(r * 2, 1, q * r * 2); }
   }
   izM.count = ih; izM.instanceMatrix.needsUpdate = true; seg.count = n; seg.instanceMatrix.needsUpdate = seg.instanceColor.needsUpdate = true; goz.count = bebek.count = g; goz.instanceMatrix.needsUpdate = bebek.instanceMatrix.needsUpdate = true;
   const t = tema(W.no).m, sy = my.map(() => 0), bk = .85 + me.r * .5; for (const m of W.ev ? [] : W.my) { if (Math.abs(m.x - kx) > d || Math.abs(m.z - kz) > d) continue; const i = t[m.t]; koy(my[i], sy[i]++, m.x, m.y || 0, m.z, m.a + (m.uc || 0) * 6, m.s * gir * bk * (m.b ? 1.7 : 1)); } my.forEach((q, i) => { q.count = sy[i]; q.instanceMatrix.needsUpdate = true; }); hat.ciz(sc, cam, sun);
