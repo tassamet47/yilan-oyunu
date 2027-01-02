@@ -1,4 +1,4 @@
-const CACHE='yilan-oyunu-v13';
+const CACHE='yilan-oyunu-v14';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','js/ek.js?v=10','js/ilerleme.js?v=10','lib/three.module.min.js','js/gorsel.js?v=10','js/oyun.js?v=10','js/sahne.js?v=10','js/dunya.js?v=10','js/coop.js?v=10','oda.js?v=2','peerjs.min.js','js/ses.js?v=10'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('yilan-oyunu-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
